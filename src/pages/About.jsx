@@ -1,4 +1,7 @@
-import profile from "../assets/chichi.jpg";
+import profile1 from "../assets/chichi.jpg";
+import profile2 from "../assets/chichiee.jpg";
+import profile3 from "../assets/photo.jpg";
+import { useEffect, useState } from "react";
 
 function About() {
   const strengths = [
@@ -10,6 +13,14 @@ function About() {
     "Attention to Detail",
   ];
 
+  const images = [profile1, profile2, profile3];
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const iv = setInterval(() => setActive((p) => (p + 1) % images.length), 4000);
+    return () => clearInterval(iv);
+  }, []);
+
   return (
     <section className="bg-black text-white min-h-screen py-20 px-6">
       <div className="max-w-7xl mx-auto">
@@ -20,13 +31,14 @@ function About() {
 
         <div className="grid md:grid-cols-2 gap-14 items-center">
 
-       
           <div className="flex justify-center">
-            <img
-              src={profile}
-              alt="chichi"
-              className="w-80 h-80 rounded-2xl object-cover border-4 border-blue-500 shadow-xl"
-            />
+            <div className="carousel">
+              <img
+                src={images[active]}
+                alt={`about-${active}`}
+                className="w-80 h-80 rounded-2xl object-cover carousel-image"
+              />
+            </div>
           </div>
 
 
@@ -50,11 +62,7 @@ function About() {
               and REST APIs.
             </p>
 
-            <p className="text-gray-300 leading-8">
-              My goal is to become a professional Full stack Software Engineer
-              who creates innovative solutions that solve real-world
-              problems and positively impact people's lives.
-            </p>
+
 
           </div>
 

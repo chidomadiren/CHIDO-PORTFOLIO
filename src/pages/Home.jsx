@@ -1,6 +1,20 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import profile from "../assets/chichiee.jpg";
+
+  const certificates = [
+    {
+      title: "Software Engineering Certificate",
+      category: "Bootcamp",
+      image: "/sw.png",
+      description: "Completed core software engineering curriculum.",
+    },
+    {
+      title: "Python Certificate",
+      category: "Course",
+      image: "/python.png",
+      description: "Completed Python programming and scripting coursework.",
+    },
+  ];
 
 function Home() {
   const titles = [
@@ -8,7 +22,7 @@ function Home() {
     "React Developer",
     "Frontend Developer",
     "Problem Solver",
-    "Software Engineer"
+    "Software Engineer",
   ];
 
   const [currentTitle, setCurrentTitle] = useState(0);
@@ -16,76 +30,98 @@ function Home() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentTitle((prev) => (prev + 1) % titles.length);
-    }, 2000);
+    }, 2200);
+
+    return () => clearInterval(interval);
+  }, [titles.length]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveCertificate((prev) => (prev + 1) % certificates.length);
+    }, 2600);
 
     return () => clearInterval(interval);
   }, []);
 
-return (
-  <>
-   
-    <section className="min-h-screen bg-black text-white flex items-center">
-      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+  return (
+    <>
+      <section className="hero-section">
+        <div className="hero-glow hero-glow-one" />
+        <div className="hero-glow hero-glow-two" />
 
-       
-        <div>
-          <p className="text-blue-500 text-xl mb-2">
-            Hello, I'm
-          </p>
+        <div className="hero-content">
+          <div className="hero-copy">
+            <p className="eyebrow">Hello, I&apos;m</p>
+            <h1>
+              Chido
+            </h1>
 
-          <h1 className="text-6xl font-bold mb-4">
-            Chido
-          </h1>
+            <div className="title-rotator">
+            
+              <span className="title-text">{titles[currentTitle]}</span>
+            </div>
 
-          <h2 className="text-3xl text-blue-500 font-semibold mb-6">
-            {titles[currentTitle]}
-          </h2>
+            <p className="lead">
+              I am a passionate software engineer focused on creating modern,
+              responsive, and user-friendly digital experiences that solve real
+              problems and leave a strong first impression.
+            </p>
 
-          <p className="text-gray-300 leading-8 mb-8">
-            I'm a passionate Software Engineer.
-            I enjoy building modern,
-            responsive, and user-friendly web applications
-            using React, JavaScript, Tailwind CSS,
-            and other modern technologies.
-          </p>
+                    <div className="cta-row">
+                      <Link to="/projects" className="primary-btn">
+                        View My Projects
+                      </Link>
 
-          <div className="flex flex-wrap gap-4">
-            <Link to="/projects">
-              <button className="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-lg font-semibold">
-                View Projects
-              </button>
-            </Link>
-
-            <Link to="/contact">
-              <button className="border border-blue-500 hover:bg-blue-500 hover:text-black px-6 py-3 rounded-lg">
+              <Link to="/contact" className="secondary-btn">
                 Contact Me
-              </button>
-            </Link>
+              </Link>
 
-            <a
-              href="/chido S.pdf"
-              download
-              className="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-black"
-            >
-              Download CV
-            </a>
+              <a href="/chido S.pdf" download className="cv-btn">
+                Download CV
+              </a>
+            </div>
+
+            <div className="availability" aria-hidden>
+              🟢 Available for internships & junior developer opportunities
+            </div>
+
+          </div>
+
+          <div className="hero-visual">
+            <div className="profile-card">
+              <div className="profile-placeholder">{"</>"}</div>
+            </div>
           </div>
         </div>
+      </section>
 
-        
-        <div className="flex justify-center">
-          <img
-            src={profile}
-            alt="Chichiee"
-            className="w-80 h-80 md:w-96 md:h-96 rounded-full object-cover border-4 border-blue-500"
-          />
+      <section className="certificates-section">
+        <div className="section-heading">
+          <p>Certificates</p>
+          <h2>Achievements that reflect my journey</h2>
         </div>
 
-      </div>
-    </section>
-
-  </>
-);
+        <div className="certificate-showcase">
+          <div className="certificate-window">
+            <div className="certificate-slider">
+              {[...certificates, ...certificates].map((certificate, idx) => (
+                <article key={`${certificate.title}-${idx}`} className="certificate-card">
+                  <div className="certificate-image-wrap">
+                    <img src={certificate.image} alt={certificate.title} />
+                  </div>
+                  <div className="certificate-info">
+                    <span>{certificate.category}</span>
+                    <h3>{certificate.title}</h3>
+                    <p>{certificate.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }
+
 export default Home;
- 

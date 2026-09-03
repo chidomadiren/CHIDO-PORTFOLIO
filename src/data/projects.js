@@ -89,6 +89,16 @@ const projects = [
     github: "https://github.com/chidomadiren/zerhon-pre-school",
     demo: "https://your-demo-link.com",
   },
+    {
+      id: 10,
+      title: "MyRecipe",
+      category: "Fullstack",
+      description:
+        "A full-stack recipe-sharing application that lets users create, browse, and save recipes, with frontend and backend components.",
+      image: "/myrecipe.png",
+      github: "https://github.com/chidomadiren/myrecipe",
+      demo: "https://your-demo-link.com",
+    },
 ];
 
 export default projects;

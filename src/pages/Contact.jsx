@@ -16,14 +16,16 @@ function Contact() {
 
   function handleSubmit(e) {
     e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      alert("Please fill in all fields before sending your message.");
+      return;
+    }
 
-    alert("Thank you! Your message has been sent.");
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+    const body = encodeURIComponent(`Name: ${form.name}%0AEmail: ${form.email}%0A%0A${form.message}`);
+    window.location.href = `mailto:madirensabuneti@gmail.com?subject=${subject}&body=${body}`;
 
-    setForm({
-      name: "",
-      email: "",
-      message: "",
-    });
+    setForm({ name: "", email: "", message: "" });
   }
 
   return (

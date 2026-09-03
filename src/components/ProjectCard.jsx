@@ -1,12 +1,17 @@
-function ProjectCard({ title, description, image, github, demo }) {
+function ProjectCard({ title, description, image, github, demo, video }) {
   return (
     <div className="bg-gray-900 rounded-xl overflow-hidden shadow-lg border border-blue-500 hover:scale-105 transition duration-300">
 
-      <img
-        src={image}
-        alt={title}
-        className="w-full h-52 object-cover"
-      />
+      {video ? (
+        <video
+          src={video}
+          poster={image}
+          controls
+          className="w-full h-52 object-cover bg-black"
+        />
+      ) : (
+        <img src={image} alt={title} className="w-full h-52 object-cover" />
+      )}
 
       <div className="p-6">
         <h2 className="text-2xl font-bold text-blue-500 mb-3">

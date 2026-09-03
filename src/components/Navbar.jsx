@@ -14,26 +14,17 @@ function Navbar() {
   ];
 
   return (
-    <nav className="bg-black border-b-2 border-blue-500 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+    <nav className="top-navbar">
+      <div className="navbar-inner">
+        <h1 className="brand">Chido</h1>
 
-       
-        <h1 className="text-3xl font-bold text-blue-500">
-          Chido
-        </h1>
-
-    
-        <ul className="hidden md:flex gap-8">
+        <ul className="nav-links">
           {navLinks.map((link) => (
             <li key={link.name}>
               <NavLink
                 to={link.path}
                 className={({ isActive }) =>
-                  `font-semibold transition ${
-                    isActive
-                      ? "text-blue-500"
-                      : "text-white hover:text-blue-500"
-                  }`
+                  `nav-link ${isActive ? "active" : ""}`
                 }
               >
                 {link.name}
@@ -43,26 +34,23 @@ function Navbar() {
         </ul>
 
         <button
-          className="md:hidden text-2xl text-blue-500"
+          className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
         >
           {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-gray-900 px-6 pb-4">
+        <div className="mobile-menu">
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
               to={link.path}
               onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
-                `block py-3 ${
-                  isActive
-                    ? "text-orange-500"
-                    : "text-white hover:text-blue-500"
-                }`
+                `mobile-link ${isActive ? "active" : ""}`
               }
             >
               {link.name}

@@ -3,18 +3,14 @@ import SkillCard from "../components/SkillCard";
 
 function Skills() {
   return (
-    <section className="min-h-screen bg-black text-white px-6 py-16">
-      <div className="max-w-6xl mx-auto">
+    <section className="skills-section">
+      <div className="max-w-6xl mx-auto px-6 py-16">
 
-        <h1 className="text-5xl font-bold text-center text-blue-500 mb-4">
-          My Skills
-        </h1>
+        <h1 className="section-title">My Skills</h1>
 
-        <p className="text-center text-gray-400 mb-12">
-          Technologies and tools I use to build modern web applications.
-        </p>
+        <p className="section-sub">Technologies and tools I use to build modern web applications.</p>
 
-        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="skills-grid">
           {skills.map((skill, index) => (
             <SkillCard key={index} skill={skill} />
           ))}

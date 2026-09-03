@@ -6,53 +6,28 @@ import {
 
 function Footer() {
   return (
-    <footer className="bg-gray-950 border-t border-blue-500 py-8 mt-20">
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <h2>Chido</h2>
 
-      <div className="max-w-6xl mx-auto text-center">
+        <p>Building responsive and modern digital experiences with React.</p>
 
-        <h2 className="text-3xl font-bold text-blue-500 mb-4">
-          Chido
-        </h2>
-
-        <p className="text-gray-400 mb-6">
-          Building responsive and modern web applications with React.
-        </p>
-
-        <div className="flex justify-center gap-8 text-3xl mb-6">
-
-          <a
-            href="https://github.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-blue-500"
-          >
+        <div className="social-links">
+          <a href="https://github.com/" target="_blank" rel="noreferrer">
             <FaGithub />
           </a>
 
-          <a
-            href="https://linkedin.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-blue-500"
-          >
+          <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
             <FaLinkedin />
           </a>
 
-          <a
-            href="mailto:madirensabuneti@gmail.com"
-            className="hover:text-blue-500"
-          >
+          <a href="mailto:madirensabuneti@gmail.com">
             <FaEnvelope />
           </a>
-
         </div>
 
-        <p className="text-gray-500">
-          © {new Date().getFullYear()} Chido. All Rights Reserved.
-        </p>
-
+        <p className="copyright">© {new Date().getFullYear()} Chido. All Rights Reserved.</p>
       </div>
-
     </footer>
   );
 }
